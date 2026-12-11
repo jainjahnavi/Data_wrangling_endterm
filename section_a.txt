@@ -2,7 +2,7 @@
 2. option B -> 5
 3. option A -> b can read from a 
 4. option b -> 9
-5.
+5. option b
 6. option b -> [1,5,9]
 7. option c -> (2,3)
 8. option b -> 99
@@ -14,7 +14,7 @@
 14 option b -> one line per device in a different color
 15 option b -> the right plot
 16. option b -> dag processor
-17. option 
+17. option b
 18. option c -> 2 dec 00:00
 19. option b -> the run's logical date as YYYY-MM-DD
 20. option b -> both tasks run, the other tasks are skipped

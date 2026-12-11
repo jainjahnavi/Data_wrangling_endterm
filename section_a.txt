@@ -1,0 +1,21 @@
+1. option D->  order by
+2. option B -> 5
+3. option A -> b can read from a 
+4. option b -> 9
+5.
+6. option b -> [1,5,9]
+7. option c -> (2,3)
+8. option b -> 99
+9. option b -> option B
+10. option b -> only the 2nd and later copies
+11. option b -> a result with the same length as df
+12. option b -> a merge column saying left_only/both/right_only
+13. option b -> the index is a datetimeIndex
+14 option b -> one line per device in a different color
+15 option b -> the right plot
+16. option b -> dag processor
+17. option 
+18. option c -> 2 dec 00:00
+19. option b -> the run's logical date as YYYY-MM-DD
+20. option b -> both tasks run, the other tasks are skipped
+

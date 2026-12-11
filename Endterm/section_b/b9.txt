@@ -1,0 +1,6 @@
+part ii)  {{ ds }} becomes: 2026-12-03, because in Airflow, ds stands for "date stamp" and always formats the run's logical date
+ in YYYY-MM-DD (ISO 8601) forma
+
+ part iii)  Python evaluates f-strings (f"...") immediately at parse time (before Airflow's Jinja engine ever sees the string) and 
+ treats single curly braces {...} as Python variables, causing a NameError (or SyntaxError on double braces {{...}} where 
+ python strips one layer of braces into single {ds} instead of leaving {{ds}} for Jinja)

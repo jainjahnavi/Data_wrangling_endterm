@@ -1,0 +1,69 @@
+Answers
+====================
+i) How many runs are created?
+
+- With a @daily CronDataIntervalTimetable in "Asia/Kolkata" (UTC+5:30), start_date = 2026-12-01 00:00:00+05:30, end_date = 2026-12-04 23:59:00+05:30, and catchup=True:
+
+  The daily data intervals starting on or after Dec 1, 2026 and ending on or before Dec 4, 2026 23:59 IST are:
+
+    1. 2026-12-01 00:00:00+05:30 to 2026-12-02 00:00:00+05:30 (ds = 2026-12-01)
+
+    2. 2026-12-02 00:00:00+05:30 to 2026-12-03 00:00:00+05:30 (ds = 2026-12-02)
+
+    3. 2026-12-03 00:00:00+05:30 to 2026-12-04 00:00:00+05:30 (ds = 2026-12-03)
+
+  - Total scheduled DagRuns created = 3 runs.
+
+  - (The interval starting 2026-12-04 00:00:00+05:30 ends at 2026-12-05 00:00:00+05:30, which is after end_date 2026-12-04 23:59+05:30, so it is not created.)
+
+
+
+ii) Data interval of the first run and when it actually starts:
+
+- First run data interval: [2026-12-01 00:00:00+05:30, 2026-12-02 00:00:00+05:30) (or in UTC: 2026-11-30 18:30:00+00:00 to 2026-12-01 18:30:00+00:00).
+
+- When the first run actually starts (executes): In Airflow's data-interval model, a daily interval [start, end) does not complete until data_interval_end (2026-12-02 00:00:00+05:30). Therefore, the scheduler triggers/starts the first run at or just after 2026-12-02 00:00:00 IST (once catchup is enabled and that interval's end time has passed).
+
+
+
+iii) Where XCom values are stored:
+
+- By default, XCom values are serialized (pickled/JSON) and stored in the Airflow Metadata Database in the `xcom` table (keyed by `dag_id`, `task_id`, `run_id` / `execution_date`, and `key`). Custom XCom backends can also store larger payloads externally (such as S3/GCS), while metadata references remain in the DB.
+
+
+
+
+
+SIMULATED CLI / TASK LOG OUTPUT (FIRST RUN: ds=2026-12-01)
+
+============================================================
+
+[extract] Executing SQL query:
+
+SELECT *
+
+FROM rides
+
+WHERE ride_date >= '2026-12-01T00:00:00+05:30'
+
+  AND ride_date < '2026-12-02T00:00:00+05:30';
+
+[extract] Pushing xcom return_value: {'rows': 120, 'day': '2026-12-01'}
+
+
+
+[transform] Received from XCom: {'rows': 120, 'day': '2026-12-01'} -> Transformed rows: 115
+
+[transform] Pushing xcom return_value: 115
+
+
+
+[load] Running command: echo "Loading 115 rows for ds=2026-12-01"
+
+[load] Loading 115 rows for ds=2026-12-01
+
+
+
+[archive] Running command: echo "Archiving processed rides data for 2026-12-01"
+
+[archive] Archiving processed rides data for 2026-12-01

@@ -1,0 +1,5 @@
+Dimple IS in the result (ranked #1 with 100.00% above Mumbai's city average) when using a LEFT JOIN from drivers to rides. 
+Here is why:   Both Mumbai drivers are included in driver_stats: Mumbai has two drivers in the drivers table—Dimple (total_fare = 600) 
+and Farah (0 rides, so total_fare = 0 via COALESCE).Mumbai's city average is 300.00:
+ Because Farah's 0 is included in city_avg, Mumbai's average is (600 + 0) / 2 = 300
+ Since Dimple's 600 is strictly greater than 300.00, she appears at the top of the result.
